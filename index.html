@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Petit Brady — Pizzeria Paris 10</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Karla:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --parchment:  #f7f0e3;
+  --cream:      #fdf9f2;
+  --warm:       #f2e8d5;
+  --chianti:    #7b1d1d;
+  --chianti2:   #a12828;
+  --rust:       #c44b1b;
+  --terracotta: #d4602a;
+  --olive:      #4a5e2a;
+  --olive2:     #6b7f3e;
+  --wood:       #5c3d1e;
+  --sand:       #c9aa7c;
+  --sand2:      #e8d5b0;
+  --charcoal:   #1a1410;
+  --ink:        #2c1f0e;
+  --muted:      #7a6550;
+  --border:     rgba(92,61,30,.14);
+  --border2:    rgba(123,29,29,.2);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Karla',sans-serif;
+  background:var(--parchment);
+  color:var(--ink);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ─── PAPER TEXTURE ─── */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23p)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--warm)}
+::-webkit-scrollbar-thumb{background:var(--chianti);border-radius:3px}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;width:100%;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:72px;
+  transition:background .4s,box-shadow .4s;
+}
+nav.solid{
+  background:rgba(247,240,227,.95);
+  backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 var(--border);
+}
+.nav-logo{
+  display:flex;flex-direction:column;line-height:1;
+  text-decoration:none;
+}
+.logo-top{
+  font-family:'DM Serif Display',serif;
+  font-size:1.1rem;color:var(--chianti);
+  letter-spacing:.06em;
+}
+.logo-bot{
+  font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--muted);font-weight:500;margin-top:1px;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{
+  text-decoration:none;color:var(--muted);
+  font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--chianti)}
+.nav-order{
+  background:var(--chianti);color:var(--parchment) !important;
+  padding:.5rem 1.4rem;border-radius:100px;
+  transition:background .2s !important;
+}
+.nav-order:hover{background:var(--chianti2) !important}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;min-height:100vh;
+  display:grid;grid-template-columns:52% 48%;
+  padding-top:72px;overflow:hidden;
+}
+.hero-left{
+  background:var(--chianti);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:8% 7% 8% 8%;
+  position:relative;z-index:1;
+  clip-path:polygon(0 0,100% 0,94% 100%,0 100%);
+}
+.hero-left::before{
+  content:'';
+  position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='28' fill='none' stroke='rgba(247,240,227,.06)' stroke-width='1'/%3E%3C/svg%3E") center/60px;
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.65rem;
+  margin-bottom:2.25rem;width:fit-content;
+}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:var(--terracotta);animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.2)}}
+.badge-text{
+  font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(247,240,227,.65);font-weight:600;
+}
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(3rem,5.5vw,5.8rem);
+  line-height:1.05;letter-spacing:-.01em;
+  color:var(--parchment);
+  margin-bottom:1.5rem;
+}
+.hero h1 em{
+  font-style:italic;color:var(--sand);
+  display:block;
+}
+.hero-sub{
+  font-size:1rem;color:rgba(247,240,227,.65);
+  font-weight:300;line-height:1.8;
+  max-width:380px;margin-bottom:2.75rem;
+}
+.hero-btns{display:flex;gap:.85rem;flex-wrap:wrap}
+.btn-cream{
+  background:var(--parchment);color:var(--chianti);
+  padding:.9rem 2.2rem;border-radius:100px;
+  text-decoration:none;font-size:.82rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  transition:all .25s;display:inline-flex;align-items:center;gap:.45rem;
+}
+.btn-cream:hover{background:var(--cream);transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.btn-ghost-w{
+  background:transparent;color:var(--parchment);
+  padding:.9rem 2.2rem;border-radius:100px;
+  text-decoration:none;font-size:.82rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;
+  border:1.5px solid rgba(247,240,227,.35);
+  transition:all .25s;
+}
+.btn-ghost-w:hover{border-color:var(--parchment);background:rgba(247,240,227,.08)}
+.hero-proof{
+  display:flex;gap:2rem;margin-top:3rem;
+  padding-top:2rem;border-top:1px solid rgba(247,240,227,.15);
+}
+.proof-item{}
+.proof-num{
+  font-family:'DM Serif Display',serif;
+  font-size:2rem;color:var(--sand);line-height:1;
+}
+.proof-lbl{font-size:.7rem;color:rgba(247,240,227,.45);letter-spacing:.1em;text-transform:uppercase;margin-top:.2rem}
+
+.hero-right{position:relative;overflow:hidden}
+.hero-right img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  transition:transform 8s ease;
+  filter:brightness(.88) saturate(1.15);
+}
+.hero-right:hover img{transform:scale(1.05)}
+.hero-right::before{
+  content:'';position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to right,rgba(123,29,29,.3) 0%,transparent 40%),
+             linear-gradient(to top,rgba(26,20,16,.5) 0%,transparent 50%);
+}
+.hero-circle{
+  position:absolute;bottom:2.5rem;right:2.5rem;z-index:2;
+  width:120px;height:120px;border-radius:50%;
+  background:rgba(247,240,227,.92);backdrop-filter:blur(12px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border:2px solid rgba(123,29,29,.2);
+  animation:spin-slow 30s linear infinite;
+}
+@keyframes spin-slow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.hc-inner{animation:spin-slow 30s linear infinite reverse;text-align:center}
+.hc-num{
+  font-family:'DM Serif Display',serif;
+  font-size:2rem;color:var(--chianti);line-height:1;
+}
+.hc-star{color:var(--terracotta);font-size:.8rem;margin:.1rem 0}
+.hc-lbl{font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* ─── DIVIDER ─── */
+.divider{
+  background:var(--chianti);
+  padding:.6rem 0;overflow:hidden;
+  display:flex;align-items:center;
+}
+.divider-inner{
+  display:flex;animation:slide 22s linear infinite;white-space:nowrap;
+}
+.divider-item{
+  display:inline-flex;align-items:center;gap:1.5rem;
+  padding:0 2rem;
+  font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(247,240,227,.7);font-weight:600;
+}
+.divider-item span{color:var(--sand);font-size:.7rem}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── ABOUT ─── */
+.about{padding:7rem 8%;background:var(--cream)}
+.about-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:7rem;align-items:center;
+}
+.about-imgs{position:relative;padding-bottom:4rem}
+.about-img-main{
+  width:85%;aspect-ratio:3/4;object-fit:cover;
+  border-radius:4px;display:block;
+  filter:brightness(.9) saturate(1.1);
+  box-shadow:0 30px 80px rgba(26,20,16,.2);
+}
+.about-img-float{
+  position:absolute;bottom:0;right:0;
+  width:55%;aspect-ratio:4/3;object-fit:cover;
+  border-radius:4px;display:block;
+  filter:brightness(.9) saturate(1.1);
+  border:6px solid var(--cream);
+  box-shadow:0 20px 50px rgba(26,20,16,.15);
+}
+.about-since{
+  position:absolute;top:2rem;left:-1.5rem;
+  background:var(--chianti);color:var(--parchment);
+  padding:1.25rem 1.5rem;border-radius:3px;
+  text-align:center;
+  box-shadow:0 12px 40px rgba(123,29,29,.35);
+}
+.since-year{
+  font-family:'DM Serif Display',serif;
+  font-size:1.8rem;line-height:1;
+  display:block;
+}
+.since-lbl{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;opacity:.65;margin-top:.2rem}
+.section-eyebrow{
+  font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--chianti);font-weight:600;
+  display:flex;align-items:center;gap:.65rem;margin-bottom:.75rem;
+}
+.section-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--chianti)}
+.section-h{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2.2rem,3.8vw,3.8rem);
+  line-height:1.1;color:var(--charcoal);
+}
+.section-h em{font-style:italic;color:var(--chianti)}
+.about-text p{
+  color:var(--muted);font-weight:300;line-height:1.85;
+  margin-top:1.25rem;font-size:1rem;
+}
+.about-pillars{
+  display:flex;gap:1.5rem;margin-top:2.5rem;
+}
+.pillar{
+  flex:1;padding:1.25rem;
+  border-top:2px solid var(--chianti);
+  background:var(--warm);
+  border-radius:0 0 3px 3px;
+}
+.pillar-icon{font-size:1.4rem;margin-bottom:.5rem}
+.pillar-title{font-weight:600;font-size:.9rem;color:var(--charcoal);margin-bottom:.2rem}
+.pillar-desc{font-size:.78rem;color:var(--muted);line-height:1.5}
+
+/* ─── MENU ─── */
+.menu{padding:7rem 6%;background:var(--parchment)}
+.menu-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:4rem;flex-wrap:wrap;gap:1.5rem;
+}
+.menu-head p{color:var(--muted);max-width:360px;font-weight:300;line-height:1.7;margin-top:.75rem}
+.menu-categories{
+  display:flex;gap:.5rem;flex-wrap:wrap;
+}
+.mcat{
+  padding:.4rem 1.1rem;border-radius:100px;
+  font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  border:1.5px solid var(--border2);color:var(--muted);
+  background:transparent;cursor:pointer;transition:all .2s;
+}
+.mcat.on,.mcat:hover{background:var(--chianti);border-color:var(--chianti);color:var(--parchment)}
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);
+  border-radius:6px;overflow:hidden;
+}
+.pizza-card{
+  background:var(--cream);
+  display:grid;grid-template-columns:200px 1fr;
+  overflow:hidden;
+  transition:background .25s;
+  cursor:pointer;
+}
+.pizza-card:hover{background:var(--warm)}
+.pizza-card.large{grid-template-columns:1fr;grid-column:span 2}
+.pizza-card.large .pc-img{aspect-ratio:16/7;width:100%}
+.pizza-card.large .pc-body{padding:1.75rem 2rem 2rem}
+.pc-img-wrap{overflow:hidden}
+.pc-img{
+  width:200px;height:100%;object-fit:cover;display:block;
+  transition:transform .5s ease,filter .4s;
+  filter:brightness(.88) saturate(1.15);
+}
+.pizza-card.large .pc-img{width:100%;height:100%}
+.pizza-card:hover .pc-img{transform:scale(1.07);filter:brightness(.95) saturate(1.25)}
+.pc-body{padding:1.5rem 1.75rem;display:flex;flex-direction:column;justify-content:center}
+.pc-tag{
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--chianti);font-weight:700;margin-bottom:.4rem;
+}
+.pc-name{
+  font-family:'DM Serif Display',serif;
+  font-size:1.4rem;color:var(--charcoal);margin-bottom:.4rem;line-height:1.2;
+}
+.pizza-card.large .pc-name{font-size:1.8rem}
+.pc-desc{font-size:.82rem;color:var(--muted);line-height:1.6;font-weight:300;margin-bottom:.9rem}
+.pc-foot{display:flex;justify-content:space-between;align-items:center}
+.pc-price{
+  font-family:'DM Serif Display',serif;
+  font-size:1.25rem;color:var(--chianti);
+}
+.pc-badge{
+  font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+  padding:.22rem .7rem;border-radius:100px;
+  background:rgba(123,29,29,.08);color:var(--chianti);font-weight:700;
+  border:1px solid rgba(123,29,29,.15);
+}
+.menu-full-link{text-align:center;margin-top:3rem}
+
+/* ─── DELIVERY ─── */
+.delivery{
+  background:var(--olive);
+  padding:6rem 6%;
+  position:relative;overflow:hidden;
+}
+.delivery::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='38' fill='none' stroke='rgba(255,255,255,.04)' stroke-width='1'/%3E%3C/svg%3E") center/80px;
+  pointer-events:none;
+}
+.delivery-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;
+  position:relative;z-index:1;
+}
+.delivery .section-eyebrow{color:rgba(232,213,176,.7)}
+.delivery .section-eyebrow::before{background:rgba(232,213,176,.7)}
+.delivery .section-h{color:var(--parchment)}
+.delivery .section-h em{color:var(--sand2)}
+.delivery>div>p,.delivery-layout>div>p{color:rgba(247,240,227,.6);font-weight:300;line-height:1.8;margin-top:1.25rem}
+.delivery-features{
+  display:flex;flex-direction:column;gap:1rem;margin-top:2.5rem;
+}
+.df{
+  display:flex;gap:1.25rem;align-items:flex-start;
+  padding:1.4rem 1.5rem;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:4px;
+  transition:background .25s,border-color .25s;
+}
+.df:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
+.df-icon{
+  font-size:1.5rem;flex-shrink:0;
+  width:48px;height:48px;
+  background:rgba(247,240,227,.08);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+}
+.df-title{font-weight:600;color:var(--parchment);margin-bottom:.2rem;font-size:.95rem}
+.df-desc{font-size:.82rem;color:rgba(247,240,227,.5);line-height:1.55;font-weight:300}
+.delivery-visual{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.dv{overflow:hidden;border-radius:5px}
+.dv img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .5s;filter:brightness(.8) saturate(1.2)}
+.dv:hover img{transform:scale(1.07)}
+.dv.tall img{height:408px}
+
+/* ─── REVIEWS ─── */
+.reviews{padding:7rem 6%;background:var(--warm)}
+.reviews-top{
+  display:grid;grid-template-columns:auto 1fr;
+  gap:5rem;align-items:start;margin-top:3.5rem;
+}
+.rating-card{
+  background:var(--chianti);border-radius:6px;
+  padding:2.5rem;text-align:center;min-width:220px;
+  position:sticky;top:90px;
+}
+.rc-num{
+  font-family:'DM Serif Display',serif;
+  font-size:5.5rem;color:var(--parchment);line-height:1;margin-bottom:.25rem;
+}
+.rc-stars{color:var(--sand2);font-size:1.3rem;letter-spacing:.1em;margin-bottom:.4rem}
+.rc-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(247,240,227,.5);font-weight:600;margin-bottom:1.75rem}
+.rc-bars{text-align:left}
+.rbr{display:flex;align-items:center;gap:.65rem;margin-bottom:.5rem}
+.rbr-n{font-size:.72rem;color:rgba(247,240,227,.5);width:10px;text-align:right}
+.rbr-t{flex:1;height:5px;background:rgba(247,240,227,.12);border-radius:3px;overflow:hidden}
+.rbr-f{height:100%;background:var(--sand2);border-radius:3px}
+.rbr-c{font-size:.7rem;color:rgba(247,240,227,.4);width:24px}
+.reviews-grid{display:flex;flex-direction:column;gap:1.25rem}
+.rcard{
+  background:var(--cream);
+  border:1px solid var(--border);border-radius:5px;
+  padding:1.75rem;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.rcard:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 40px rgba(26,20,16,.08);
+  border-color:rgba(123,29,29,.2);
+}
+.rcard-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.rca{display:flex;align-items:center;gap:.85rem}
+.av{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'DM Serif Display',serif;font-size:1rem;color:var(--parchment);
+  flex-shrink:0;
+}
+.av1{background:var(--chianti)}
+.av2{background:var(--olive)}
+.av3{background:var(--wood)}
+.av-name{font-weight:700;font-size:.9rem;color:var(--charcoal)}
+.av-meta{font-size:.72rem;color:var(--muted);margin-top:.1rem}
+.r-stars{color:var(--terracotta);font-size:.85rem;letter-spacing:.08em}
+.rcard p{
+  font-family:'Libre Baskerville',serif;font-style:italic;
+  font-size:.9rem;color:var(--muted);line-height:1.8;
+}
+.r-dish{
+  display:inline-block;margin-top:.85rem;
+  font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.22rem .75rem;border-radius:100px;
+  background:rgba(123,29,29,.07);color:var(--chianti);font-weight:700;
+  border:1px solid rgba(123,29,29,.12);
+}
+
+/* ─── GALLERY ─── */
+.gallery{padding:7rem 6%;background:var(--parchment)}
+.gallery-head{text-align:center;margin-bottom:3.5rem}
+.gallery-head .section-eyebrow{justify-content:center}
+.gallery-head .section-eyebrow::before{display:none}
+.gallery-head p{color:var(--muted);max-width:460px;margin:.75rem auto 0;font-weight:300}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:260px 200px;
+  gap:6px;
+}
+.gp{overflow:hidden;border-radius:4px;cursor:zoom-in}
+.gp img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .6s ease,filter .4s;
+  filter:brightness(.85) saturate(1.15);
+}
+.gp:hover img{transform:scale(1.09);filter:brightness(1) saturate(1.3)}
+.g1{grid-column:1/5;grid-row:1/3}
+.g2{grid-column:5/8}
+.g3{grid-column:8/13}
+.g4{grid-column:5/7}
+.g5{grid-column:7/10}
+.g6{grid-column:10/13}
+
+/* ─── LOCATION ─── */
+.location{display:grid;grid-template-columns:1.3fr 1fr;background:var(--cream)}
+.map-wrap{position:relative;min-height:560px}
+.map-wrap iframe{
+  position:absolute;inset:0;width:100%;height:100%;
+  border:none;display:block;
+  filter:sepia(30%) saturate(1.2) brightness(.95);
+}
+.loc-info{
+  padding:8% 7%;
+  display:flex;flex-direction:column;justify-content:center;
+  background:var(--warm);
+  border-left:1px solid var(--border);
+}
+.loc-info>p{color:var(--muted);font-weight:300;line-height:1.8;margin-top:1.25rem}
+.clist{margin-top:2.5rem;display:flex;flex-direction:column;gap:1.75rem}
+.ci{display:flex;gap:1.25rem;align-items:flex-start}
+.ci-icon{
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(123,29,29,.08);border:1.5px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+  transition:background .2s;
+}
+.ci:hover .ci-icon{background:rgba(123,29,29,.15)}
+.ci-lbl{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.2rem}
+.ci-val{font-size:.95rem;color:var(--charcoal);font-weight:500;line-height:1.5}
+.hours-rows{display:flex;flex-direction:column;gap:.2rem;margin-top:.1rem}
+.hr-row{font-size:.84rem;color:var(--muted)}
+.hr-day{color:var(--chianti);font-weight:600}
+
+/* ─── CTA ─── */
+.cta{
+  padding:8rem 6%;
+  background:var(--parchment);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta::before{
+  content:'🍕';
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-size:28vw;opacity:.04;
+  pointer-events:none;line-height:1;
+}
+.cta-inner{position:relative;z-index:1;max-width:680px;margin:0 auto}
+.cta-badge{
+  display:inline-flex;align-items:center;gap:.65rem;
+  background:rgba(123,29,29,.07);border:1px solid var(--border2);
+  padding:.4rem 1.1rem;border-radius:100px;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--chianti);font-weight:700;margin-bottom:2rem;
+}
+.cta h2{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(3rem,6vw,6.5rem);
+  line-height:1.0;color:var(--charcoal);
+  letter-spacing:-.01em;margin-bottom:1.25rem;
+}
+.cta h2 em{font-style:italic;color:var(--chianti)}
+.cta p{color:var(--muted);font-weight:300;line-height:1.8;max-width:460px;margin:0 auto 3rem;font-size:1rem}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-chianti{
+  background:var(--chianti);color:var(--parchment);
+  padding:1.1rem 2.75rem;border-radius:100px;
+  text-decoration:none;font-size:.82rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  transition:all .25s;
+}
+.btn-chianti:hover{background:var(--chianti2);transform:translateY(-3px);box-shadow:0 14px 36px rgba(123,29,29,.3)}
+.btn-olive{
+  background:var(--olive);color:var(--parchment);
+  padding:1.1rem 2.75rem;border-radius:100px;
+  text-decoration:none;font-size:.82rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;
+  transition:all .25s;
+}
+.btn-olive:hover{background:var(--olive2);transform:translateY(-3px)}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--charcoal);
+  padding:5rem 6% 2.5rem;
+}
+.foot-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;padding-bottom:4rem;
+  border-bottom:1px solid rgba(247,240,227,.07);
+  margin-bottom:2.5rem;
+}
+.foot-logo{text-decoration:none;display:block;margin-bottom:1rem}
+.fl-top{
+  font-family:'DM Serif Display',serif;
+  font-size:1.4rem;color:var(--parchment);letter-spacing:.04em;
+}
+.fl-bot{
+  font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(247,240,227,.35);margin-top:2px;
+}
+.foot-brand p{
+  font-size:.84rem;color:rgba(247,240,227,.35);
+  line-height:1.8;max-width:240px;font-weight:300;
+}
+.foot-socials{display:flex;gap:.5rem;margin-top:1.5rem}
+.fsoc{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(247,240,227,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(247,240,227,.35);text-decoration:none;font-size:.78rem;font-weight:700;
+  transition:all .2s;
+}
+.fsoc:hover{border-color:var(--terracotta);color:var(--terracotta)}
+.foot-col h6{
+  font-family:'DM Serif Display',serif;
+  font-size:1rem;color:var(--sand2);margin-bottom:1.25rem;letter-spacing:.02em;
+}
+.foot-col ul{list-style:none}
+.foot-col li{margin-bottom:.65rem}
+.foot-col a{color:rgba(247,240,227,.35);text-decoration:none;font-size:.84rem;font-weight:300;transition:color .2s}
+.foot-col a:hover{color:var(--parchment)}
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.75rem;color:rgba(247,240,227,.25);flex-wrap:wrap;gap:.75rem;
+}
+.foot-bottom a{color:rgba(247,240,227,.25);text-decoration:none;transition:color .2s}
+.foot-bottom a:hover{color:var(--parchment)}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.12s}
+.d2{transition-delay:.24s}
+.d3{transition-delay:.36s}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr}
+  .hero-left{clip-path:none}
+  .hero-right{height:55vw}
+  .about-layout,.delivery-layout,.location{grid-template-columns:1fr}
+  .about-imgs{padding-bottom:2rem}
+  .about-img-float{display:none}
+  .about-since{display:none}
+  .menu-grid{grid-template-columns:1fr}
+  .pizza-card{grid-template-columns:140px 1fr}
+  .pizza-card.large{grid-column:auto}
+  .pizza-card.large .pc-img{width:140px;height:160px}
+  .reviews-top{grid-template-columns:1fr}
+  .rating-card{position:static}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .g1,.g2,.g3,.g4,.g5,.g6{grid-column:auto;grid-row:auto}
+  .g1 img,.g2 img,.g3 img,.g4 img,.g5 img,.g6 img{height:200px}
+  .map-wrap{min-height:360px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  nav{padding:0 5%}
+  .nav-links{display:none}
+  .hero-proof{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="sitenav">
+  <a href="#" class="nav-logo">
+    <span class="logo-top">Le Petit Brady</span>
+    <span class="logo-bot">Pizzeria · Paris 10</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#delivery">Livraison</a></li>
+    <li><a href="#reviews">Avis</a></li>
+    <li><a href="#location">Trouver</a></li>
+    <li><a href="#cta" class="nav-order">Commander</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span class="badge-text">Paris 10e · Passage Brady</span>
+    </div>
+    <h1>
+      Authentic Pizza.<br>
+      <em>Fresh from<br>the Oven.</em>
+    </h1>
+    <p class="hero-sub">Quality ingredients, stone-baked to perfection — Paris's most beloved neighbourhood pizzeria, right in the heart of the Passage Brady.</p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-cream">🍕 Order Now</a>
+      <a href="#menu" class="btn-ghost-w">View Menu</a>
+    </div>
+    <div class="hero-proof">
+      <div class="proof-item">
+        <div class="proof-num">4.8★</div>
+        <div class="proof-lbl">Google Rating</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">174</div>
+        <div class="proof-lbl">Reviews</div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-num">100%</div>
+        <div class="proof-lbl">Stone-Baked</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=85" alt="Wood-fired pizza">
+    <div class="hero-circle">
+      <div class="hc-inner">
+        <div class="hc-num">4.8</div>
+        <div class="hc-star">★★★★★</div>
+        <div class="hc-lbl">Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <div class="divider-inner">
+    <span class="divider-item">Margherita <span>✦</span></span>
+    <span class="divider-item">Pepperoni <span>✦</span></span>
+    <span class="divider-item">Quattro Formaggi <span>✦</span></span>
+    <span class="divider-item">Stone-Baked Daily <span>✦</span></span>
+    <span class="divider-item">Fresh Dough <span>✦</span></span>
+    <span class="divider-item">Paris 10e <span>✦</span></span>
+    <span class="divider-item">Passage Brady <span>✦</span></span>
+    <span class="divider-item">Margherita <span>✦</span></span>
+    <span class="divider-item">Pepperoni <span>✦</span></span>
+    <span class="divider-item">Quattro Formaggi <span>✦</span></span>
+    <span class="divider-item">Stone-Baked Daily <span>✦</span></span>
+    <span class="divider-item">Fresh Dough <span>✦</span></span>
+    <span class="divider-item">Paris 10e <span>✦</span></span>
+    <span class="divider-item">Passage Brady <span>✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-layout">
+    <div class="about-imgs reveal">
+      <div class="about-since">
+        <span class="since-year">Nº1</span>
+        <span class="since-lbl">in Paris 10</span>
+      </div>
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=600&q=85" alt="Pizza in wood oven">
+      <img class="about-img-float" src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=500&q=85" alt="Pizza cheese pull">
+    </div>
+    <div class="reveal d1">
+      <div class="section-eyebrow">Notre Histoire</div>
+      <h2 class="section-h">A Local <em>Legend</em><br>Since Day One</h2>
+      <p>Le Petit Brady is a highly-rated pizzeria tucked inside the legendary Passage Brady in Paris's 10th arrondissement. Known for its freshly baked pizzas, quality ingredients, and fast, friendly service, we've become the neighbourhood's go-to for authentic Italian flavours.</p>
+      <p>Every pizza is crafted with hand-stretched dough, San Marzano tomatoes, and the finest imported Italian cheeses — cooked to bubbling perfection in our stone oven.</p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">🔥</div>
+          <div class="pillar-title">Stone-Baked</div>
+          <div class="pillar-desc">Every pizza hand-stretched and oven-fired for the perfect crust.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🌿</div>
+          <div class="pillar-title">Fresh Daily</div>
+          <div class="pillar-desc">Dough made fresh every morning, toppings sourced locally.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">❤️</div>
+          <div class="pillar-title">Local Favorite</div>
+          <div class="pillar-desc">4.8 stars, 174 reviews — Paris's most loved neighbourhood pizzeria.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-head">
+    <div class="reveal">
+      <div class="section-eyebrow">Carte</div>
+      <h2 class="section-h">Our <em>Pizzas</em></h2>
+      <p>Stone-baked originals and timeless Italian classics — every one a reason to return.</p>
+    </div>
+    <div class="menu-categories reveal d2">
+      <button class="mcat on">All</button>
+      <button class="mcat">Classics</button>
+      <button class="mcat">Specials</button>
+      <button class="mcat">Végétarien</button>
+    </div>
+  </div>
+  <div class="menu-grid reveal d1">
+    <!-- Featured -->
+    <div class="pizza-card large">
+      <div class="pc-img-wrap">
+        <img class="pc-img" src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1200&q=85" alt="Signature pizza">
+      </div>
+      <div class="pc-body">
+        <div class="pc-tag">🌟 Maison Signature</div>
+        <div class="pc-name">La Brady Spéciale</div>
+        <div class="pc-desc">San Marzano tomato, fresh mozzarella fior di latte, prosciutto di Parma, wild rocket, Parmigiano shavings, extra virgin olive oil. Our best-selling masterpiece.</div>
+        <div class="pc-foot">
+          <span class="pc-price">€16.90</span>
+          <span class="pc-badge">Chef's Pride</span>
+        </div>
+      </div>
+    </div>
+    <!-- Row 1 -->
+    <div class="pizza-card">
+      <div class="pc-img-wrap">
+        <img class="pc-img" src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&q=85" alt="Margherita">
+      </div>
+      <div class="pc-body">
+        <div class="pc-tag">Classique</div>
+        <div class="pc-name">Margherita</div>
+        <div class="pc-desc">San Marzano tomato, fresh mozzarella, basil, olive oil</div>
+        <div class="pc-foot">
+          <span class="pc-price">€11.50</span>
+          <span class="pc-badge">Bestseller</span>
+        </div>
+      </div>
+    </div>
+    <div class="pizza-card">
+      <div class="pc-img-wrap">
+        <img class="pc-img" src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=400&q=85" alt="Pepperoni">
+      </div>
+      <div class="pc-body">
+        <div class="pc-tag">Classique</div>
+        <div class="pc-name">Diavola</div>
+        <div class="pc-desc">Spicy Italian salami, tomato, mozzarella, fresh chilli, oregano</div>
+        <div class="pc-foot">
+          <span class="pc-price">€13.50</span>
+          <span class="pc-badge">🌶 Spicy</span>
+        </div>
+      </div>
+    </div>
+    <!-- Row 2 -->
+    <div class="pizza-card">
+      <div class="pc-img-wrap">
+        <img class="pc-img" src="https://images.unsplash.com/photo-1548369937-47519962c11a?w=400&q=85" alt="Veggie">
+      </div>
+      <div class="pc-body">
+        <div class="pc-tag">Végétarien</div>
+        <div class="pc-name">Primavera</div>
+        <div class="pc-desc">Grilled courgette, aubergine, cherry tomatoes, feta, pesto, fresh basil</div>
+        <div class="pc-foot">
+          <span class="pc-price">€13.00</span>
+          <span class="pc-badge">🌿 Veggie</span>
+        </div>
+      </div>
+    </div>
+    <div class="pizza-card">
+      <div class="pc-img-wrap">
+        <img class="pc-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=85" alt="Quattro formaggi">
+      </div>
+      <div class="pc-body">
+        <div class="pc-tag">Spéciale</div>
+        <div class="pc-name">Quattro Formaggi</div>
+        <div class="pc-desc">Mozzarella, gorgonzola, fontina, Parmigiano-Reggiano, honey drizzle</div>
+        <div class="pc-foot">
+          <span class="pc-price">€14.50</span>
+          <span class="pc-badge">Fan Favourite</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="menu-full-link reveal">
+    <a href="#cta" class="btn-chianti">Full Menu on Request →</a>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery" id="delivery">
+  <div class="delivery-layout">
+    <div class="reveal">
+      <div class="section-eyebrow">Livraison & Emporter</div>
+      <h2 class="section-h">Hot Pizza,<br><em>Your Way</em></h2>
+      <p>Whether you're at home, at the office, or just passing through Passage Brady — we make it effortless to enjoy a perfect pizza on your terms.</p>
+      <div class="delivery-features">
+        <div class="df reveal d1">
+          <div class="df-icon">⚡</div>
+          <div>
+            <div class="df-title">Fast Delivery</div>
+            <div class="df-desc">Hot and fresh to your door in 25–35 minutes. Track your order in real time.</div>
+          </div>
+        </div>
+        <div class="df reveal d2">
+          <div class="df-icon">🍕</div>
+          <div>
+            <div class="df-title">Easy Takeaway</div>
+            <div class="df-desc">Order ahead, walk in, pick up. Your pizza is ready and waiting — always on time.</div>
+          </div>
+        </div>
+        <div class="df reveal d3">
+          <div class="df-icon">✨</div>
+          <div>
+            <div class="df-title">Oven-Fresh Guarantee</div>
+            <div class="df-desc">We only send out pizzas that have just left the stone oven. Never reheated, always perfect.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="delivery-visual reveal d2">
+      <div class="dv tall">
+        <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=500&q=85" alt="Wood fired oven">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="dv">
+          <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=400&q=85" alt="Pizza cheese pull">
+        </div>
+        <div class="dv">
+          <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=400&q=85" alt="Takeaway boxes">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reveal">
+    <div class="section-eyebrow">Avis Clients</div>
+    <h2 class="section-h">What Paris<br><em>Says About Us</em></h2>
+  </div>
+  <div class="reviews-top">
+    <div class="rating-card reveal">
+      <div class="rc-num">4.8</div>
+      <div class="rc-stars">★★★★★</div>
+      <div class="rc-label">174 Google Reviews</div>
+      <div class="rc-bars">
+        <div class="rbr"><span class="rbr-n">5</span><div class="rbr-t"><div class="rbr-f" style="width:89%"></div></div><span class="rbr-c">155</span></div>
+        <div class="rbr"><span class="rbr-n">4</span><div class="rbr-t"><div class="rbr-f" style="width:5%"></div></div><span class="rbr-c">8</span></div>
+        <div class="rbr"><span class="rbr-n">3</span><div class="rbr-t"><div class="rbr-f" style="width:3%"></div></div><span class="rbr-c">5</span></div>
+        <div class="rbr"><span class="rbr-n">2</span><div class="rbr-t"><div class="rbr-f" style="width:3%"></div></div><span class="rbr-c">5</span></div>
+        <div class="rbr"><span class="rbr-n">1</span><div class="rbr-t"><div class="rbr-f" style="width:1%"></div></div><span class="rbr-c">1</span></div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="rcard reveal">
+        <div class="rcard-top">
+          <div class="rca">
+            <div class="av av1">CL</div>
+            <div>
+              <div class="av-name">Claire L.</div>
+              <div class="av-meta">Local Guide · 2 weeks ago</div>
+            </div>
+          </div>
+          <div class="r-stars">★★★★★</div>
+        </div>
+        <p>"The best pizza I've had in Paris — and I've tried many. The dough is perfectly airy with a gorgeous charred crust. La Brady Spéciale is a masterpiece. Fast service, great staff. I'm here every other week now."</p>
+        <span class="r-dish">La Brady Spéciale</span>
+      </div>
+      <div class="rcard reveal d1">
+        <div class="rcard-top">
+          <div class="rca">
+            <div class="av av2">JR</div>
+            <div>
+              <div class="av-name">Julien R.</div>
+              <div class="av-meta">Visited · 1 month ago</div>
+            </div>
+          </div>
+          <div class="r-stars">★★★★★</div>
+        </div>
+        <p>"Genuinely surprised at how good this place is for takeaway. The Margherita arrived piping hot and tasted like it had just come out of the oven — because it had. Le Petit Brady doesn't cut corners."</p>
+        <span class="r-dish">Margherita · Takeaway</span>
+      </div>
+      <div class="rcard reveal d2">
+        <div class="rcard-top">
+          <div class="rca">
+            <div class="av av3">AB</div>
+            <div>
+              <div class="av-name">Amira B.</div>
+              <div class="av-meta">Visited from Lyon · 3 months ago</div>
+            </div>
+          </div>
+          <div class="r-stars">★★★★★</div>
+        </div>
+        <p>"Found this gem while exploring Passage Brady — the Quattro Formaggi with honey was extraordinary. Crispy base, incredible cheese combination. This is what pizza should taste like everywhere."</p>
+        <span class="r-dish">Quattro Formaggi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-head reveal">
+    <div class="section-eyebrow">Galerie</div>
+    <h2 class="section-h">Made with <em>Love</em></h2>
+    <p>From dough to delivery — every pizza is a work of art.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gp g1"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=85" alt="Pizza overhead"></div>
+    <div class="gp g2"><img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=600&q=85" alt="Cheese pull"></div>
+    <div class="gp g3"><img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?w=700&q=85" alt="Oven baking"></div>
+    <div class="gp g4"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=85" alt="Pizza slices"></div>
+    <div class="gp g5"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=85" alt="Quattro formaggi"></div>
+    <div class="gp g6"><img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=400&q=85" alt="Takeaway box"></div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="location">
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2623.5!2d2.354118!3d48.8715512!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s97+Pass.+Brady%2C+75010+Paris!5e0!3m2!1sen!2sfr!4v1620000000001"
+      allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Le Petit Brady on Google Maps">
+    </iframe>
+  </div>
+  <div class="loc-info reveal">
+    <div class="section-eyebrow">Nous Trouver</div>
+    <h2 class="section-h">Come Visit<br><em>Us</em></h2>
+    <p>Hidden in the enchanting Passage Brady — Paris's legendary covered market and a stone's throw from Gare de l'Est.</p>
+    <div class="clist">
+      <div class="ci">
+        <div class="ci-icon">📍</div>
+        <div>
+          <div class="ci-lbl">Adresse</div>
+          <div class="ci-val">97 Passage Brady, 75010 Paris, France</div>
+        </div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">📞</div>
+        <div>
+          <div class="ci-lbl">Téléphone</div>
+          <div class="ci-val">+33 1 48 00 00 00</div>
+        </div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">✉️</div>
+        <div>
+          <div class="ci-lbl">Email</div>
+          <div class="ci-val">contact@lepetitbrady.fr</div>
+        </div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">🕑</div>
+        <div>
+          <div class="ci-lbl">Horaires</div>
+          <div class="hours-rows">
+            <span class="hr-row"><span class="hr-day">Lun–Ven:</span> 11:30 – 22:30</span>
+            <span class="hr-row"><span class="hr-day">Sam–Dim:</span> 12:00 – 23:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="cta-inner">
+    <div class="cta-badge">🍕 Now Taking Orders</div>
+    <h2>Order Hot Pizza<br><em>Right Now.</em></h2>
+    <p>Fresh dough, stone-baked, ready in minutes — Le Petit Brady is your neighbourhood pizzeria in the heart of Paris's 10th.</p>
+    <div class="cta-btns">
+      <a href="tel:+33148000000" class="btn-chianti">🍕 Order Now</a>
+      <a href="#location" class="btn-olive">Visit Us Today →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a href="#" class="foot-logo">
+        <div class="fl-top">Le Petit Brady</div>
+        <div class="fl-bot">Pizzeria · Paris 10e</div>
+      </a>
+      <p>Authentic stone-baked pizzas in the heart of Passage Brady. A Paris neighbourhood favourite with a 4.8★ Google rating.</p>
+      <div class="foot-socials">
+        <a href="#" class="fsoc">f</a>
+        <a href="#" class="fsoc">in</a>
+        <a href="#" class="fsoc">𝕏</a>
+        <a href="#" class="fsoc">📸</a>
+      </div>
+    </div>
+    <div class="foot-col">
+      <h6>Menu</h6>
+      <ul>
+        <li><a href="#menu">Classiques</a></li>
+        <li><a href="#menu">Spéciales Maison</a></li>
+        <li><a href="#menu">Végétariennes</a></li>
+        <li><a href="#menu">Calzones</a></li>
+        <li><a href="#menu">Desserts</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h6>Visiter</h6>
+      <ul>
+        <li><a href="#location">97 Passage Brady</a></li>
+        <li><a href="#location">75010 Paris, France</a></li>
+        <li><a href="#location">Lun–Ven 11:30–22:30</a></li>
+        <li><a href="#location">Sam–Dim 12:00–23:00</a></li>
+        <li><a href="#cta">Commander</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h6>Info</h6>
+      <ul>
+        <li><a href="#about">Notre Histoire</a></li>
+        <li><a href="#gallery">Galerie</a></li>
+        <li><a href="#reviews">Avis</a></li>
+        <li><a href="#">Allergènes</a></li>
+        <li><a href="#">Carrières</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Le Petit Brady. Tous droits réservés.</span>
+    <div style="display:flex;gap:1.5rem">
+      <a href="#">Confidentialité</a>
+      <a href="#">Mentions légales</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav solid on scroll
+const nav = document.getElementById('sitenav');
+window.addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 50));
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); observer.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Menu category tabs
+document.querySelectorAll('.mcat').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mcat').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
